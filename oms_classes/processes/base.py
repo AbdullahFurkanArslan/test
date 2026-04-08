@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, List, Optional
 
-from oms_classes.order import Order
+from oms_classes.entities.order import Order
 from oms_classes.processes.kpis import KPI
 
 

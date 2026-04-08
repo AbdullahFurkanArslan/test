@@ -4,7 +4,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import List
 
-from oms_classes.order_item_line import OrderItemLine
+from oms_classes.entities.order_item_line import OrderItemLine
 
 
 @dataclass

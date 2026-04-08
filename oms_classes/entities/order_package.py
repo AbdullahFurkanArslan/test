@@ -5,15 +5,15 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import List
 
-from oms_classes.enums import OrderCollectStatus
-from oms_classes.order_package import OrderPackage
+from oms_classes.entities.enums import OrderCollectStatus
 
 
 @dataclass
-class OrderCollect:
+class OrderPackage:
     order_id: str
+    order_collect_id: str
     status: OrderCollectStatus
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    packages: List[OrderPackage] = field(default_factory=list)
-    started_at: datetime = field(default_factory=datetime.utcnow)
+    line_ids: List[str] = field(default_factory=list)
+    created_at: datetime = field(default_factory=datetime.utcnow)
     updated_at: datetime = field(default_factory=datetime.utcnow)

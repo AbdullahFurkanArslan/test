@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import List
 
-from oms_classes.enums import OrderStatus
+from oms_classes.entities.enums import OrderStatus
 from oms_classes.processes.base import BaseEvent, BaseProcess, SimulationContext
 from oms_classes.processes.kpis import KPI
 from oms_classes.processes.p1.kpi_p1 import KPI_REGISTRY

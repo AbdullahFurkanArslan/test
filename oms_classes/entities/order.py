@@ -5,11 +5,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional
 
-from oms_classes.enums import OrderStatus
-from oms_classes.order_item import OrderItem
-from oms_classes.order_item_line import OrderItemLine
-from oms_classes.order_collect import OrderCollect
-from oms_classes.return_package import ReturnPackage
+from oms_classes.entities.enums import OrderStatus
+from oms_classes.entities.order_item import OrderItem
+from oms_classes.entities.order_item_line import OrderItemLine
+from oms_classes.entities.order_collect import OrderCollect
+from oms_classes.entities.return_package import ReturnPackage
 
 
 @dataclass

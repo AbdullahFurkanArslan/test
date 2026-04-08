@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-import json
+import jsonwe
 import os
 import sys
 from datetime import datetime
 
 from oms_classes.processes.simulator import OMSSimulator, SimulationResult
 
-LOG_FILE = "simulation_logs.json"
+LOG_FILE = os.path.join("logs", "simulation_logs.json")
 SEPARATOR = "─" * 41
 
 MENU = """
@@ -63,6 +63,7 @@ def save_log(result: SimulationResult, process_id: str) -> None:
     if not result.success and result.error:
         entry["error"] = result.error
 
+    os.makedirs("logs", exist_ok=True)
     existing: list = []
     if os.path.exists(LOG_FILE):
         try:

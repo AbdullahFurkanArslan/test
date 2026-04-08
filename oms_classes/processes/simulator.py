@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import List, Optional
 
-from oms_classes.enums import OrderStatus
-from oms_classes.order import Order
-from oms_classes.order_item import OrderItem
+from oms_classes.entities.enums import OrderStatus
+from oms_classes.entities.order import Order
+from oms_classes.entities.order_item import OrderItem
 from oms_classes.processes.base import LogEntry, SimulationContext
-from oms_classes.processes.inputs import SimulatorInput
+from oms_classes.processes.p1.inputs_p1 import SimulatorInput
 from oms_classes.processes.p1 import OMSP1, PaymentConfirmedEvent
 
 
@@ -31,8 +31,8 @@ class OMSSimulator:
     def run_process(self, process_id: str, inputs: dict) -> SimulationResult:
         process = self._registry.get(process_id)
         if process is None:
-            from oms_classes.enums import OrderStatus as _OS
-            from oms_classes.order import Order as _Order
+            from oms_classes.entities.enums import OrderStatus as _OS
+            from oms_classes.entities.order import Order as _Order
             dummy = _Order(channel="", status=_OS.PENDING_PAYMENT)
             return SimulationResult(
                 success=False,
