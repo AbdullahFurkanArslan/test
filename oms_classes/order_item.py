@@ -9,10 +9,10 @@ from oms_classes.order_item_line import OrderItemLine
 
 @dataclass
 class OrderItem:
-    order_id: str
-    sku: str
-    barcode: str
-    qty: int
-    unit_price: float
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
+    order_id: str = ""
+    sku: str = ""
+    qty: int = 0
+    unit_price: float = 0.0
+    barcode: str = ""
     lines: List[OrderItemLine] = field(default_factory=list)

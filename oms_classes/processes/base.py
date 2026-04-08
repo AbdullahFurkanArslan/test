@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import Any, List, Optional
 
 from oms_classes.order import Order
+from oms_classes.processes.kpis import KPI
 
 
 @dataclass
@@ -40,9 +41,23 @@ class BaseProcess(ABC):
     target_status: Any
     current_behavior: str
     ideal_behavior: str
+    kpi_ids: List[str] = []
 
     @abstractmethod
     def execute(self, context: SimulationContext) -> SimulationContext:
+        ...
+
+    @abstractmethod
+    def prompt_inputs(self) -> dict:
+        """
+        Kullanıcıdan gerekli inputları interaktif olarak toplar.
+        Dönen dict, simulate.py tarafından run_process()'e geçilir.
+        """
+        ...
+
+    @abstractmethod
+    def generate_kpis(self, context: SimulationContext) -> List[KPI]:
+        """Process tamamlandıktan sonra ilgili KPI'ları üretir ve liste olarak döner."""
         ...
 
     def log(self, context: SimulationContext, message: str, level: str = "info") -> None:
